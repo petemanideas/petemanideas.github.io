@@ -512,3 +512,12 @@ article h3 {
   text-align: left;
 
 }
+
+/* Article byline and last-updated line */
+.byline{
+  font-size: 0.9rem;
+  color: #555;
+  margin: 6px 0 14px;
+  line-height: 1.5;
+}
+.byline a{ color: var(--accent); }
