@@ -77,11 +77,61 @@
         <li><strong>t</strong> = Number of years</li>
       </ul>
 
+      <h2 style="margin-top:18px;">Worked example, step by step</h2>
       <p class="muted">
-        <strong>Example:</strong> If you invest $1,000 at an interest rate of 5% per year, compounded monthly,
-        in 10 years your money will grow to approximately <strong>$1,647</strong>.
-        <i>This assumes you did not add any additional money each month.</i>
+        You invest $1,000 at 5% per year, compounded monthly, for 10 years, with no extra deposits.
+        So P = 1,000, r = 0.05, n = 12 and t = 10.
       </p>
+      <ol class="muted" style="line-height:1.9;">
+        <li>Find the rate for each month: r &divide; n = 0.05 &divide; 12 = 0.0041667</li>
+        <li>Add 1: 1 + 0.0041667 = 1.0041667</li>
+        <li>Count the compounding periods: n &times; t = 12 &times; 10 = 120</li>
+        <li>Raise to that power (keep all the decimals in your calculator): (1 + 0.05 &divide; 12)<sup>120</sup> = 1.647009</li>
+        <li>Multiply by the amount invested: $1,000 &times; 1.647009 = <strong>$1,647.01</strong></li>
+      </ol>
+      <p class="muted">
+        You earn $647.01 in interest. Simple interest at the same rate would earn $500
+        ($1,000 &times; 0.05 &times; 10), so compounding adds $147.01.
+      </p>
+
+      <h2 style="margin-top:18px;">How $1,000 grows over time</h2>
+      <p class="muted">At 5% per year, with compound interest added monthly. Amounts are rounded to the nearest dollar.</p>
+      <table>
+        <thead>
+          <tr><th>Years</th><th>Simple interest</th><th>Compound interest</th><th>Difference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$1,050</td><td>$1,051</td><td>$1</td></tr>
+          <tr><td>5</td><td>$1,250</td><td>$1,283</td><td>$33</td></tr>
+          <tr><td>10</td><td>$1,500</td><td>$1,647</td><td>$147</td></tr>
+          <tr><td>20</td><td>$2,000</td><td>$2,713</td><td>$713</td></tr>
+          <tr><td>30</td><td>$2,500</td><td>$4,468</td><td>$1,968</td></tr>
+        </tbody>
+      </table>
+
+      <figure style="margin:18px 0 0;">
+        <svg viewBox="0 0 600 320" role="img" aria-label="Line chart of $1,000 at 5% over 30 years: simple interest reaches $2,500, compound interest reaches about $4,468." style="display:block; width:100%; max-width:620px; height:auto; margin:0 auto; font-size:18px;" fill="#444">
+          <line x1="70" x2="580" y1="270" y2="270" stroke="#ddd"/><text x="62" y="275" text-anchor="end">$0</text>
+          <line x1="70" x2="580" y1="220" y2="220" stroke="#ddd"/><text x="62" y="225" text-anchor="end">$1,000</text>
+          <line x1="70" x2="580" y1="170" y2="170" stroke="#ddd"/><text x="62" y="175" text-anchor="end">$2,000</text>
+          <line x1="70" x2="580" y1="120" y2="120" stroke="#ddd"/><text x="62" y="125" text-anchor="end">$3,000</text>
+          <line x1="70" x2="580" y1="70" y2="70" stroke="#ddd"/><text x="62" y="75" text-anchor="end">$4,000</text>
+          <line x1="70" x2="580" y1="20" y2="20" stroke="#ddd"/><text x="62" y="25" text-anchor="end">$5,000</text>
+          <text x="70" y="292" text-anchor="middle">0</text>
+          <text x="155" y="292" text-anchor="middle">5</text>
+          <text x="240" y="292" text-anchor="middle">10</text>
+          <text x="325" y="292" text-anchor="middle">15</text>
+          <text x="410" y="292" text-anchor="middle">20</text>
+          <text x="495" y="292" text-anchor="middle">25</text>
+          <text x="580" y="292" text-anchor="middle">30</text>
+          <text x="325" y="314" text-anchor="middle">Years</text>
+          <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="7 5" points="70.0,220.0 87.0,217.5 104.0,215.0 121.0,212.5 138.0,210.0 155.0,207.5 172.0,205.0 189.0,202.5 206.0,200.0 223.0,197.5 240.0,195.0 257.0,192.5 274.0,190.0 291.0,187.5 308.0,185.0 325.0,182.5 342.0,180.0 359.0,177.5 376.0,175.0 393.0,172.5 410.0,170.0 427.0,167.5 444.0,165.0 461.0,162.5 478.0,160.0 495.0,157.5 512.0,155.0 529.0,152.5 546.0,150.0 563.0,147.5 580.0,145.0"/>
+          <polyline fill="none" stroke="#28a745" stroke-width="3" points="70.0,220.0 87.0,217.4 104.0,214.8 121.0,211.9 138.0,209.0 155.0,205.8 172.0,202.5 189.0,199.1 206.0,195.5 223.0,191.7 240.0,187.6 257.0,183.4 274.0,179.0 291.0,174.4 308.0,169.5 325.0,164.3 342.0,158.9 359.0,153.2 376.0,147.2 393.0,141.0 410.0,134.4 427.0,127.4 444.0,120.1 461.0,112.5 478.0,104.4 495.0,95.9 512.0,87.0 529.0,77.7 546.0,67.8 563.0,57.5 580.0,46.6"/>
+          <line x1="90" x2="120" y1="30" y2="30" stroke="#28a745" stroke-width="3"/><text x="128" y="35">Compound interest</text>
+          <line x1="90" x2="120" y1="52" y2="52" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="7 5"/><text x="128" y="57">Simple interest</text>
+        </svg>
+        <figcaption class="muted" style="font-size:14px; text-align:center;">The gap widens the longer the money stays invested.</figcaption>
+      </figure>
 
       <h2 style="margin-top:18px;">How can I maximize my compound interest earnings?</h2>
       <ul class="muted" style="line-height:1.7;">
