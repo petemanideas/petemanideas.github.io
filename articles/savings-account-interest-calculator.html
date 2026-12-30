@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MCH5TZH602"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MCH5TZH602');
+  </script>
+
+  <!-- Google Ads -->
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Account Interest Calculator: Daily, Paid Monthly</title>
+  <meta name="description" content="Free savings account interest calculator for interest calculated daily and paid monthly. Add monthly deposits and see each year, with the formula.">
+<link rel="canonical" href="https://www.calccompoundinterest.com/articles/savings-account-interest-calculator.html"><link rel="stylesheet" href="/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3308191074184260"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+<div class="content-container">
+  <div class="card">
+    <h1>Savings account interest calculator</h1>
+<p class="byline">By <a href="/about.html">Peter</a> &middot; Last updated 30 December 2026 &middot; Educational only, not financial advice</p>
+<p class="muted">Many Australian savings accounts calculate interest every day and pay it once a month. This calculator works the same way.</p>
+
+<div class="card" id="calculator" style="margin-top:14px;">
+  <h2 style="margin-top:0;">Work out your interest</h2>
+  <style>
+    .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+    .calc-grid label{display:block;margin-top:10px;}
+    .calc-grid input{width:100%;}
+    @media (max-width:560px){.calc-grid{grid-template-columns:1fr;}}
+  </style>
+  <div class="calc-grid">
+    <div><label for="balance">Current balance ($)</label><input type="number" id="balance" value="10000" inputmode="decimal" min="0"></div>
+    <div><label for="deposit">Added each month ($)</label><input type="number" id="deposit" value="200" inputmode="decimal" min="0"></div>
+    <div><label for="rate">Interest rate (% a year, including any bonus)</label><input type="number" id="rate" value="4.5" inputmode="decimal" min="0" step="0.05"></div>
+    <div><label for="years">Years</label><input type="number" id="years" value="5" inputmode="decimal" min="1" max="50"></div>
+  </div>
+  <p id="summary" aria-live="polite" style="font-size:1.1rem; font-weight:700; margin:18px 0 6px;"></p>
+  <p id="breakdown" class="muted" style="margin-top:0;"></p>
+  <table style="width:100%;">
+    <thead><tr><th>Year</th><th>You put in</th><th>Interest so far</th><th>Balance</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div style="position:relative; height:300px; margin-top:16px;"><canvas id="saveChart" role="img" aria-label="Line chart of money put in and account balance over time. The table above has the figures."></canvas></div>
+  <p class="muted" style="font-size:14px;">Assumes the rate never changes, a 365-day year, the first month is January, and each deposit arrives on the 1st. Tax and fees are not included. Bonus rates usually have conditions, and missing them can lower your rate for that month.</p>
+</div>
+
+<h2 style="margin-top:22px;">How daily interest paid monthly works</h2>
+<p class="muted"><strong>Daily interest</strong> = balance &times; annual rate &divide; 365</p>
+<p class="muted">The bank adds up each day's interest and pays the total into your account once a month. From then on, that interest earns interest too.</p>
+<p class="muted"><strong>Example:</strong> $10,000 at 4.5% earns about $1.23 a day. Over a 30-day month that is $10,000 &times; 0.045 &divide; 365 &times; 30 = <strong>$36.99</strong>. The next month starts with $10,036.99.</p>
+<p class="muted">Paid monthly for a full year with no other deposits, 4.5% works out to about 4.59% (the effective annual rate).</p>
+
+<div class="card faq" style="margin-top:16px;">
+  <h2>FAQ</h2>
+  <details><summary>Is daily interest better than monthly interest?</summary><p>Calculating daily means money counts from the days it is in the account. Compounding happens when interest is paid, so an account that calculates daily and pays monthly compounds monthly.</p></details>
+  <details><summary>What if my rate is a bonus rate?</summary><p>Enter the total rate if you expect to meet the conditions every month. Run it again with the base rate to see the difference.</p></details>
+  <details><summary>Do I pay tax on savings interest?</summary><p>In Australia, interest is generally taxable income. This calculator shows the amount before tax.</p></details>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <h2 style="margin-top:0;">Next steps</h2>
+  <div class="mini-grid" style="margin-top:10px;">
+    <a class="mini-btn" href="/articles/etf-savings-calculator.html">ETF savings plan calculator</a>
+    <a class="mini-btn" href="/ETFvSavings.html">ETF vs savings calculator</a>
+    <a class="mini-btn" href="/how-compound-interest-works.html">How compound interest works</a>
+    <a class="mini-btn" href="/articles/">All articles</a>
+  </div>
+</div>
+  </div>
+</div>
+<div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  (function(){
+    var chart, days=[31,28,31,30,31,30,31,31,30,31,30,31];
+    function $(id){return document.getElementById(id);}
+    function num(id){return Math.max(0,parseFloat($(id).value)||0);}
+    function money(x,dp){return '$'+x.toLocaleString('en-AU',{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0});}
+    function update(){
+      var start=num('balance'), dep=num('deposit'), r=num('rate')/100, n=Math.min(50,Math.max(1,Math.round(num('years'))));
+      var bal=start, put=start, puts=[put], bals=[bal], first=0;
+      for(var m=0;m<n*12;m++){
+        bal+=dep; put+=dep;
+        var interest=Math.round(bal*r/365*days[m%12]*100)/100;
+        if(m===0) first=interest;
+        bal+=interest;
+        if(m%12===11){puts.push(put); bals.push(bal);}
+      }
+      $('summary').textContent='After '+(n===1?'1 year':n+' years')+' you would have '+money(bals[n])+', including '+money(bals[n]-puts[n])+' in interest.';
+      $('breakdown').textContent='First month (31 days): '+money(first,2)+' interest. First year: '+money(bals[1]-puts[1],2)+'.';
+      var rows='';
+      for(var y=1;y<=n;y++){
+        if(y===1||y%5===0||y===n) rows+='<tr><td>'+y+'</td><td>'+money(puts[y])+'</td><td>'+money(bals[y]-puts[y])+'</td><td>'+money(bals[y])+'</td></tr>';
+      }
+      $('rows').innerHTML=rows;
+      if(!window.Chart) return;
+      var labels=puts.map(function(_,i){return i;});
+      if(chart){chart.data.labels=labels; chart.data.datasets[0].data=bals; chart.data.datasets[1].data=puts; chart.update(); return;}
+      chart=new Chart($('saveChart'),{type:'line',
+        data:{labels:labels,datasets:[
+          {label:'Balance',data:bals,borderColor:'#28a745',backgroundColor:'#28a745',pointRadius:0},
+          {label:'You put in',data:puts,borderColor:'#888',backgroundColor:'#888',borderDash:[7,5],pointRadius:0}]},
+        options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+          plugins:{tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+money(c.parsed.y);}}}},
+          scales:{x:{title:{display:true,text:'Years'}},y:{ticks:{callback:function(v){return money(v);}}}}}});
+    }
+    ['balance','deposit','rate','years'].forEach(function(id){$(id).addEventListener('input',update);});
+    update();
+  })();
+  </script>
+  <script src="/includes.js"></script>
+</body>
+</html>
