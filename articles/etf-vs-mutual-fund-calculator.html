@@ -14,7 +14,7 @@
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ETF vs Mutual Fund Returns (Calculator + Real Comparison)</title>
-  <meta name="description" content="ETF vs mutual fund calculator-style guide: compare fees and returns over time, then run scenarios in the free growth calculator.">
+  <meta name="description" content="Free ETF vs mutual fund calculator: enter both fees and see the dollar difference over time, with a year-by-year table and graph.">
 <link rel="canonical" href="https://www.calccompoundinterest.com/articles/etf-vs-mutual-fund-calculator.html"><link rel="stylesheet" href="/site.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3308191074184260"
      crossorigin="anonymous"></script>
@@ -27,22 +27,39 @@
 <div class="content-container">
   <div class="card">
     <h1>ETF vs mutual fund calculator</h1>
-<p class="byline">By <a href="/about.html">Peter</a> &middot; Last updated 24 October 2026 &middot; Educational only, not financial advice</p>
+<p class="byline">By <a href="/about.html">Peter</a> &middot; Last updated 30 December 2026 &middot; Educational only, not financial advice</p>
 <div class="card" style="margin-top:14px;">
-  <p class="muted" style="margin:0;"><strong>Quick answer:</strong> ETFs and mutual funds can hold similar investments — the biggest long‑term difference is often fees. Compare scenarios by lowering the expected return to account for higher annual fees, then test 6%, 8% and 10%.</p>
+  <p class="muted" style="margin:0;"><strong>Quick answer:</strong> ETFs and mutual funds can hold similar investments — the biggest long‑term difference is often fees. Use the calculator below to see what a fee difference costs in dollars.</p>
   <div class="mini-grid" style="margin-top:10px;">
-    <a class="mini-btn" href="/grow.html">Run this in the calculator →</a>
+    <a class="mini-btn" href="#calculator">Go to the calculator ↓</a>
   </div>
 </div>
 
-<div class="card" style="margin-top:14px;">
-  <h2 style="margin-top:0;">Start here</h2>
-  <p class="muted" style="margin:0;">Use the growth calculator to compare scenarios. If a mutual fund has higher fees, reduce the return rate to estimate net performance.</p>
-  <div class="mini-grid" style="margin-top:10px;">
-    <a class="mini-btn" href="/grow.html">Open the growth calculator →</a>
-    <a class="mini-btn" href="/articles/index-fund-vs-high-yield-savings.html">Index fund vs high-yield savings (main) →</a>
-    <a class="mini-btn" href="/articles/etf-savings-calculator.html">ETF savings calculator →</a>
+<div class="card" id="calculator" style="margin-top:14px;">
+  <h2 style="margin-top:0;">Compare the two</h2>
+  <p class="muted">Change any number. Both options earn the same return before fees. In Australia, mutual funds are usually called managed funds.</p>
+  <style>
+    .fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+    .fee-grid label{display:block;margin-top:10px;}
+    .fee-grid input{width:100%;}
+    @media (max-width:560px){.fee-grid{grid-template-columns:1fr;}}
+  </style>
+  <div class="fee-grid">
+    <div><label for="initial">Starting amount ($)</label><input type="number" id="initial" value="10000" min="0" inputmode="decimal"></div>
+    <div><label for="monthly">Added each month ($)</label><input type="number" id="monthly" value="500" min="0" inputmode="decimal"></div>
+    <div><label for="years">Years</label><input type="number" id="years" value="20" min="1" max="60" inputmode="numeric"></div>
+    <div><label for="gross">Return before fees (% a year)</label><input type="number" id="gross" value="7" step="0.1" inputmode="decimal"></div>
+    <div><label for="etfFee">ETF annual fee (%)</label><input type="number" id="etfFee" value="0.2" min="0" step="0.05" inputmode="decimal"></div>
+    <div><label for="fundFee">Mutual fund annual fee (%)</label><input type="number" id="fundFee" value="1" min="0" step="0.05" inputmode="decimal"></div>
+    <div><label for="brokerage">ETF brokerage per purchase ($)</label><input type="number" id="brokerage" value="0" min="0" inputmode="decimal"></div>
   </div>
+  <p id="summary" aria-live="polite" style="font-size:1.1rem; font-weight:700; margin:18px 0 10px;"></p>
+  <table style="width:100%;">
+    <thead><tr><th>Years</th><th>ETF</th><th>Mutual fund</th><th>Difference</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div style="position:relative; height:300px; margin-top:16px;"><canvas id="feeChart" role="img" aria-label="Line chart of ETF and mutual fund balances over time. The table above has the figures."></canvas></div>
+  <p class="muted" style="font-size:14px;">Assumes a steady return, fees taken from the return, and deposits at the end of each month. Brokerage applies to the starting amount and each monthly deposit. Tax, buy/sell spreads and entry or exit fees are not included.</p>
 </div>
 
     <p class="muted">If you searched <strong>“ETF vs mutual fund calculator”</strong>, you’re usually deciding how fees and structure affect long-term growth.</p>
@@ -90,12 +107,12 @@
       <h2>FAQ</h2>
       <details>
   <summary>Is this financial advice?</summary>
-  <p>No — these tools are educational only and don’t include tax, fees, inflation, or your personal situation.</p>
+  <p>No — these tools are educational only and don’t include tax, inflation, or your personal situation.</p>
 </details>
 
 <details>
   <summary>How do I compare ETFs vs mutual funds fairly?</summary>
-  <p>Use the same contribution plan and timeline, then adjust the return rate down to account for higher fees.</p>
+  <p>Use the same contribution plan, timeline and return before fees, then enter each option’s own fees.</p>
 </details>
 
 <details>
@@ -119,6 +136,50 @@
   </div>
 </div>
 <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  (function(){
+    var ids=['initial','monthly','years','gross','etfFee','fundFee','brokerage'], chart;
+    function val(id){return Math.max(id==='gross'?-50:0, parseFloat(document.getElementById(id).value)||0);}
+    function money(x){return (x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-AU');}
+    function grow(initial,monthly,years,annual,cost){
+      var m=Math.pow(1+annual,1/12)-1, bal=Math.max(0,initial-(initial>0?cost:0)), out=[bal];
+      for(var i=1;i<=years*12;i++){
+        bal=bal*(1+m)+Math.max(0,monthly-(monthly>0?cost:0));
+        if(i%12===0) out.push(bal);
+      }
+      return out;
+    }
+    function update(){
+      var years=Math.min(60,Math.max(1,Math.round(val('years'))));
+      var r=val('gross')/100;
+      var etf=grow(val('initial'),val('monthly'),years,r-val('etfFee')/100,val('brokerage'));
+      var fund=grow(val('initial'),val('monthly'),years,r-val('fundFee')/100,0);
+      var diff=etf[years]-fund[years];
+      var span=years===1?'1 year':years+' years';
+      document.getElementById('summary').textContent=Math.abs(diff)<0.5
+        ? 'After '+span+', both options finish about the same.'
+        : 'After '+span+', the '+(diff>0?'ETF':'mutual fund')+' finishes '+money(Math.abs(diff))+' ahead.';
+      var rows='';
+      for(var y=1;y<=years;y++){
+        if(y===1||y%5===0||y===years) rows+='<tr><td>'+y+'</td><td>'+money(etf[y])+'</td><td>'+money(fund[y])+'</td><td>'+money(etf[y]-fund[y])+'</td></tr>';
+      }
+      document.getElementById('rows').innerHTML=rows;
+      if(!window.Chart) return;
+      var labels=etf.map(function(_,i){return i;});
+      if(chart){chart.data.labels=labels;chart.data.datasets[0].data=etf;chart.data.datasets[1].data=fund;chart.update();return;}
+      chart=new Chart(document.getElementById('feeChart'),{type:'line',
+        data:{labels:labels,datasets:[
+          {label:'ETF',data:etf,borderColor:'#28a745',backgroundColor:'#28a745',pointRadius:0},
+          {label:'Mutual fund',data:fund,borderColor:'#1d4ed8',backgroundColor:'#1d4ed8',borderDash:[7,5],pointRadius:0}]},
+        options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+          plugins:{tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+money(c.parsed.y);}}}},
+          scales:{x:{title:{display:true,text:'Years'}},y:{ticks:{callback:function(v){return money(v);}}}}}});
+    }
+    ids.forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+    update();
+  })();
+  </script>
   <script src="/includes.js"></script>
 </body>
 </html>
